@@ -1,4 +1,5 @@
-import { defineStylistic, defineStylisticOverride } from "@stylistic/stylelint-plugin"
+import { defineStylistic, defineStylisticOverride, type RulesInput } from "@stylistic/stylelint-plugin"
+import type { Config } from "stylelint"
 
 /**
  * The settings by short name, written once and named under each namespace below, so that every
@@ -70,10 +71,9 @@ let rules = {
 	"value-list-comma-space-after": `always-single-line`,
 	"value-list-comma-space-before": `never`,
 	"value-list-max-empty-lines": 0,
-}
+} satisfies RulesInput
 
-/** @type {import('stylelint').Config} */
-export default {
+let config: Config = {
 	plugins: [`@stylistic/stylelint-plugin`],
 	rules: {
 		// The plugin passes a `@charset` over, so a CSS file holding one is asked for this rule rather than for a spelling it will not judge.
@@ -86,5 +86,7 @@ export default {
 		{ files: `**/*.less`, rules: defineStylistic({ syntax: `less`, rules }) },
 	],
 }
+
+export default config
 
 export { defineStylistic, defineStylisticOverride, rules }

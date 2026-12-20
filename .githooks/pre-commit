@@ -26,7 +26,7 @@ then exit 0
 fi
 
 # Git looks for renames of its own accord, so a renamed file arrives under `R` and would otherwise be neither linted nor tested. `core.quotePath` would spell a name outside ASCII escaped and in quotes, which is no path any more.
-changed_files=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR | grep -E '\.js$') || true
+changed_files=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR | grep -E '\.(js|ts)$') || true
 
 # Nothing to check.
 if [ -z "$changed_files" ]

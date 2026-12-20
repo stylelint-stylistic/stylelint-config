@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ## [Unreleased]
 
+### Added
+
+- TypeScript declarations are now shipped for the config and its named exports, referenced both by the `types` field and by the `types` condition of `exports`.
+
 ## [6.1.0] — 2026–11–11
 
 ### Added
